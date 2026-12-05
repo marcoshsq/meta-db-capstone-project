@@ -1,0 +1,8 @@
+Source workbook: 21,000 records; all RowNumber values unique.
+CSV rows: 21,000. Source and extract totals agree to two decimal places.
+Python scripts: syntax parsed successfully.
+ER diagram: rendered from the transactional schema and visually inspected.
+SQL: not executed in MySQL (server unavailable).
+Tableau: charts generated in Python; native workbook not created or tested.
+MySQL Workbench model: not created in native software.
+GitHub: not published.

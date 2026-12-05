@@ -1,0 +1,19 @@
+digraph LittleLemon {
+ graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.8, label="Little Lemon | Relational data model", labelloc=t, fontsize=24, fontname="Arial"];
+ node [shape=record, style=filled, fillcolor="#F1F5EC", color="#57765D", fontname="Arial", fontsize=12];
+ edge [color="#64746A", fontname="Arial", fontsize=10, arrowhead=none];
+ Customers [label="{Customers|PK CustomerID\lFullName\lEmail\lPhone\l}"];
+ Staff [label="{Staff|PK StaffID\lFullName\lRole\lSalary\l}"];
+ Bookings [label="{Bookings|PK BookingID\lFK CustomerID\lBookingDate\lTableNumber\lUNIQUE (date, table)\l}"];
+ Orders [label="{Orders|PK OrderID\lFK CustomerID\lFK StaffID\lFK BookingID (optional)\lOrderDate\lTotalCost\lQuantity\l}"];
+ MenuItems [label="{MenuItems|PK MenuItemID\lItemName\lCuisine\lPrice\l}"];
+ OrderItems [label="{OrderItems|PK/FK OrderID\lPK/FK MenuItemID\lQuantity\lUnitPrice\l}"];
+ Delivery [label="{Delivery|PK DeliveryID\lFK OrderID (unique)\lDeliveryDate\lStatus\lDeliveryCost\l}"];
+ Customers -> Bookings [taillabel="1",headlabel="0..*"];
+ Customers -> Orders [taillabel="1",headlabel="0..*"];
+ Staff -> Orders [taillabel="1",headlabel="0..*"];
+ Bookings -> Orders [taillabel="0..1",headlabel="0..*"];
+ Orders -> OrderItems [taillabel="1",headlabel="0..*"];
+ MenuItems -> OrderItems [taillabel="1",headlabel="0..*"];
+ Orders -> Delivery [taillabel="1",headlabel="0..1"];
+}
